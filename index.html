@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#263746"><title>官途：权力之路 v0.9</title>
 <style>
 :root{--n:#263746;--ink:#26333c;--m:#71808a;--bg:#f4f3ef;--line:#e4e6e6;--gold:#987447;--green:#39745b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}header{background:var(--n);color:white;padding:20px 17px}header small{opacity:.7;letter-spacing:2px}header h1{font-size:23px;margin:5px 0}header p{font-size:12px;color:#d6dfe4;margin:0}main{max-width:760px;margin:auto;padding:14px 12px 90px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #1d2c3710}h2{font-size:17px;margin:0 0 11px}.muted{color:var(--m);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{margin-bottom:11px}label{display:block;color:#56636c;font-size:12px;margin-bottom:4px}input,select{width:100%;min-height:42px;padding:9px;border:1px solid #d8dddf;border-radius:8px;background:white;color:var(--ink);font:inherit}button{border:0;border-radius:9px;background:var(--n);color:white;padding:11px 13px;font:600 14px -apple-system,sans-serif}.gold{background:var(--gold)}.soft{background:#edf0f1;color:var(--ink)}.full{width:100%}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.actions{display:flex;flex-wrap:wrap;gap:7px}.stat{background:#f2f4f3;padding:10px;border-radius:9px}.stat small{display:block;color:var(--m);font-size:11px}.tag{display:inline-block;border-radius:20px;background:#edf1f2;padding:3px 8px;font-size:11px;color:#52616a}.event{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0}.event p{font-size:13px;margin:5px 0 9px}.event button{margin:3px 3px 0 0;padding:8px 10px;font-size:12px}.notice{background:#f8f4ec;border-left:3px solid var(--gold);padding:10px;border-radius:6px;font-size:12px}.hidden{display:none!important}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:4}nav button{background:none;color:#65727a;font-size:12px;padding:7px 9px}nav button.active{background:#edf0f1;color:var(--n)}.progress{height:7px;background:#e9ecec;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}.person{padding:10px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#9aa2a6;font-size:11px;padding:10px}
-</style></head><body><header><small>人生与权力的长期模拟 · v0.9</small><h1>官途：权力之路</h1><p>虚构世界 · 写实人生模拟 · 原型版本 0.9</p></header><main>
+</style></head><body><header><small>人生与权力的长期模拟 · v1.0</small><h1>官途：权力之路</h1><p>虚构世界 · 写实人生模拟 · 原型版本 1.0</p></header><main>
 <section id="setup"><div class="card"><h2>创建角色</h2><p class="muted">以下为可修改示例值，每个新存档均可重新选择。</p><div class="grid">
 <div class="field"><label>姓名</label><input id="name" value="林远"></div><div class="field"><label>性别</label><select id="gender"><option>男</option><option>女</option><option>自定义</option></select></div>
 <div class="field"><label>年龄</label><input id="age" type="number" min="18" max="70" value="22"></div><div class="field"><label>学历</label><select id="education"><option>本科</option><option>硕士研究生</option><option>博士研究生</option></select></div>
@@ -23,9 +23,9 @@
 <div class="grid" style="margin-bottom:12px"><div class="stat"><small>玩家／当前岗位</small><b id="who"></b></div><div class="stat"><small>个人存款</small><b id="money"></b></div><div class="stat"><small>工作表现</small><b id="workScore"></b></div><div class="stat"><small>组织评价</small><b id="orgScore"></b></div></div>
 <div class="card"><div class="row"><h2>本月行动点</h2><b id="apText"></b></div><div class="progress"><i id="apBar"></i></div><p class="muted">每月恢复5点。行动点不足时无法执行该行动。</p><div id="actionList"></div><button class="gold full" onclick="advance()">结束本月，推进时间</button></div>
 <div class="card"><div class="row"><h2>本月事件</h2><span class="tag" id="eventCount"></span></div><div id="events"></div></div>
-<div class="card"><h2>世界动态</h2><div id="log" class="muted"></div></div><div class="card"><h2>人物关系</h2><div id="people"></div></div><div class="card"><h2>干部竞争与领导关系</h2><div id="politics" class="muted"></div></div>
+<div class="card"><h2>世界动态</h2><div id="log" class="muted"></div></div><div class="card"><h2>人物关系</h2><div id="people"></div></div><div class="card"><h2>干部考察与领导关系</h2><div id="politics" class="muted"></div></div>
 <div class="card"><h2>仕途与任职</h2><div id="career" class="muted"></div><div class="actions"><button class="soft" onclick="careerReview()">查看晋升资格</button></div></div><div class="card"><h2>职业档案</h2><div id="profile" class="muted"></div></div>
-<div class="card"><h2>存档管理</h2><div class="field"><label>存档槽</label><select id="slot" onchange="switchSlot()"><option value="1">存档 1</option><option value="2">存档 2</option><option value="3">存档 3</option></select></div><div class="actions"><button class="soft" onclick="saveGame()">保存</button><button class="soft" onclick="exportSave()">导出存档</button><button class="soft" onclick="$('importFile').click()">导入存档</button><button class="soft" onclick="newGame()">新建存档</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importSave(event)"></div><p class="muted">存档保存在当前浏览器。建议定期导出备份。</p></div></section><footer>原型版本 0.9 · 干部竞争机制优化测试版</footer></main>
+<div class="card"><h2>存档管理</h2><div class="field"><label>存档槽</label><select id="slot" onchange="switchSlot()"><option value="1">存档 1</option><option value="2">存档 2</option><option value="3">存档 3</option></select></div><div class="actions"><button class="soft" onclick="saveGame()">保存</button><button class="soft" onclick="exportSave()">导出存档</button><button class="soft" onclick="$('importFile').click()">导入存档</button><button class="soft" onclick="newGame()">新建存档</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importSave(event)"></div><p class="muted">存档保存在当前浏览器。建议定期导出备份。</p></div></section><footer>原型版本 1.0 · 干部竞争机制优化测试版</footer></main>
 <nav id="nav" class="hidden"><button class="active" onclick="go('date',this)">概览</button><button onclick="go('actionList',this)">行动</button><button onclick="go('events',this)">事件</button><button onclick="go('people',this)">人物</button></nav>
 <script>
 const $=id=>document.getElementById(id);let S=null,slot=1;
@@ -64,11 +64,12 @@ function ensurePolitics(){
  if(!Array.isArray(S.politics.vacancies))S.politics.vacancies=[];
  if(!Array.isArray(S.politics.history))S.politics.history=[];
  if(!S.politics.nextVacancyId)S.politics.nextVacancyId=1;
+ S.politics.vacancies.forEach(v=>{if(v.status==='开放'&&!v.stage){v.stage='资格审查';v.stageMonths=0;v.playerApplied=!!v.playerApplied;}});
  // 老存档首次升级时安排一个确定的首个空缺，避免长期等待随机触发。
  if(typeof S.politics.nextVacancyAt!=='number')S.politics.nextVacancyAt=gameMonthNumber()+2;
  if(typeof S.politics.vacancyCount!=='number')S.politics.vacancyCount=S.politics.vacancies.length;
  S.people.forEach(n=>{
-  if(!n.leadership)n.leadership={style:n.type==='部门负责人'?'重视执行与结果':n.type==='上级'?'谨慎观察、重视可靠':'同事关系'};
+  if(!n.leadership)n.leadership={style:n.name==='周明远'?'谨慎观察、重视可靠':n.name==='孙建国'?'重视业务能力与工作结果':'重视协作与团队评价'};
  });
 }
 function rankForEducation(education){
@@ -82,7 +83,8 @@ function relationshipScore(n){
 function playerCompetitionScore(){
  let p=S.player,leaders=S.people.filter(n=>n.type==='上级'||n.type==='部门负责人');
  let rel=leaders.length?leaders.reduce((a,n)=>a+relationshipScore(n),0)/leaders.length:35;
- return Math.round(p.performance*2.2+p.ability*2.5+p.org*3+rel*.35+Math.min(20,p.positionMonths/3));
+ let useFit=leaders.length?leaders.reduce((a,n)=>a+leadershipAssessment(n),0)/leaders.length:0;
+ return Math.round(p.performance*2.2+p.ability*2.5+p.org*3+rel*.35+useFit*.08+Math.min(20,p.positionMonths/3));
 }
 function npcCompetitionScore(n){
  let c=n.career;
@@ -107,7 +109,7 @@ function politicsPanel(){
  let leaders=S.people.filter(n=>n.type==='上级'||n.type==='部门负责人');
  html+='<p><b>主要领导关系：</b></p>';
  leaders.forEach(n=>{
-  let tendency=n.type==='部门负责人'?'重视效率与结果':'谨慎观察、重视可靠';
+  let tendency=n.leadership&&n.leadership.style?n.leadership.style:(n.type==='部门负责人'?'重视效率与结果':'谨慎观察、重视可靠');
   html+='<div class="person"><b>'+esc(n.name)+'</b> · '+esc(n.job)+'<div class="muted">信任 '+n.trust+' / 尊重 '+n.respect+' / 好感 '+n.like+'</div><div class="muted">用人倾向：'+tendency+'。关系综合值：'+relationshipScore(n)+'</div></div>';
  });
  let active=S.politics.vacancies.filter(v=>v.status==='开放');
@@ -130,25 +132,47 @@ function applyCompetition(id){
  if(!v)return alert('该岗位竞争已结束。');
  let p=S.player;
  if(p.rank==='试用期未定级'||p.positionMonths<12)return alert('目前尚不具备参与本次竞争的基本条件。');
- v.playerApplied=true;
- let score=playerCompetitionScore();
- v.candidates.push({name:p.name,score,kind:'player'});
- let winner=v.candidates.slice().sort((a,b)=>b.score-a.score)[0];
- let msg='';
- if(winner.kind==='player'){
-  p.position=v.title;p.positionMonths=0;
-  msg='经过资格审查、组织考察与综合比较，你在'+v.title+'竞争中胜出，获得任用。职级不随职务自动变化。';
-  p.careerHistory.push({date:S.year+'年'+S.month+'月',event:msg});
- }else{
-  let npc=S.people.find(n=>n.name===winner.name);
-  if(npc){npc.career.position=v.title;npc.career.months=0;npc.career.history.push(S.year+'年'+S.month+'月，竞争任用为'+v.title);}
-  msg='本次竞争中，'+winner.name+'凭借综合表现和组织评价胜出，你未获任用。';
- }
- v.status='已结束';v.winner=winner.name;
- S.politics.history.push(S.year+'年'+S.month+'月：'+msg);
- S.log.push(msg);saveGame();render();
- alert(msg);
+ if(v.playerApplied)return alert('你已经报名，请等待组织流程推进。');
+ v.playerApplied=true;v.playerStage='报名成功，等待资格审查';
+ v.candidates.push({name:p.name,score:playerCompetitionScore(),kind:'player'});
+ S.politics.history.push(S.year+'年'+S.month+'月：你报名参加'+v.title+'竞争，进入资格审查。');
+ S.log.push('你报名参加'+v.title+'竞争。组织程序将分阶段推进，不会立即公布结果。');
+ saveGame();render();alert('报名成功。后续将依次进行资格审查、民主推荐、组织考察和任用决定。');
 }
+function supportInspection(id){
+ let v=S.politics.vacancies.find(x=>x.id===id&&x.status==='开放');if(!v||!v.playerApplied||v.stage!=='组织考察')return;
+ if(S.ap<1){alert('行动点不足，无法提交材料。');return;}
+ S.ap-=1;S.player.org+=.4;S.player.performance+=.3;
+ v.playerMaterial=true;v.playerStage='已提交工作实绩材料';
+ S.log.push('你向组织考察组提交了工作实绩材料，供综合研判。');saveGame();render();
+}
+function leadershipAssessment(n){
+ let rel=relationshipScore(n),p=S.player;
+ let style=n.leadership&&n.leadership.style||'';
+ let fit=style.includes('业务')?p.ability*1.5:style.includes('可靠')?rel*.35:style.includes('结果')?p.performance*1.2:p.org*1.2;
+ return fit+rel*.25+p.org*1.5;
+}
+function progressVacancies(){
+ ensurePolitics();
+ S.politics.vacancies.forEach(v=>{
+  if(v.status!=='开放')return;
+  v.stageMonths=(v.stageMonths||0)+1;
+  const stages=['资格审查','民主推荐','组织考察','任用决定'];
+  if(v.monthsLeft<=0||v.stage==='任用决定'){
+   let candidates=v.candidates.slice();
+   candidates.forEach(c=>{if(c.kind==='player')c.score=playerCompetitionScore()+(v.playerMaterial?8:0);else{let n=S.people.find(x=>x.name===c.name);if(n)c.score=npcCompetitionScore(n)+S.people.filter(l=>l.type==='上级'||l.type==='部门负责人').reduce((a,l)=>a+leadershipAssessment(l)*.025,0);}});
+   let winner=candidates.sort((a,b)=>b.score-a.score)[0];let msg='';
+   if(winner&&winner.kind==='player'){let old=S.player.position;S.player.position=v.title;S.player.positionMonths=0;msg='经过资格审查、民主推荐和组织考察，你获得'+v.title+'任用（原岗位：'+old+'）。';S.player.careerHistory.push({date:S.year+'年'+S.month+'月',event:msg});}
+   else if(winner){let npc=S.people.find(n=>n.name===winner.name);if(npc){npc.career.position=v.title;npc.career.months=0;npc.career.history.push(S.year+'年'+S.month+'月，经组织考察任用为'+v.title);}msg='经过资格审查、民主推荐和组织考察，'+winner.name+'获得'+v.title+'任用，你'+(v.playerApplied?'未获任用':'未参与本次竞争')+'。';}
+   else msg=v.title+'本轮考察结束，暂未形成任用结果。';
+   v.status='已结束';v.winner=winner?winner.name:'暂缺';v.stage='任用决定';S.politics.history.push(S.year+'年'+S.month+'月：'+msg);S.log.push(msg);return;
+  }
+  if(v.stage==='资格审查'){v.stage='民主推荐';if(v.playerApplied)v.playerStage='资格审查通过，进入民主推荐';}
+  else if(v.stage==='民主推荐'){v.stage='组织考察';if(v.playerApplied)v.playerStage='进入组织考察，可提交工作实绩材料';}
+  else if(v.stage==='组织考察'){v.stage='任用决定';if(v.playerApplied)v.playerStage='组织考察完成，等待任用决定';}
+ });
+}
+
 function careerPanel(){
  ensureCareer();let p=S.player;
  let next=rankForEducation(p.education);
@@ -182,7 +206,7 @@ function annualCareerUpdate(){
  S.politics.vacancies.forEach(v=>{if(v.status==='开放')v.monthsLeft--;});
  S.politics.vacancies.forEach(v=>{
   if(v.status==='开放'&&v.monthsLeft<=0){
-   v.status='到期';S.politics.history.push(S.year+'年'+S.month+'月：'+v.title+'竞争期结束，本次岗位暂未形成任用结果。');
+   v.stage='任用决定';
   }
  });
  // 首个岗位在升级后最多等待2个月；此后按6至9个月的周期安排新岗位。
@@ -215,7 +239,7 @@ let fs=[['姓名',p.name],['性别',p.gender],['年龄',p.age+'岁'],['学历',p
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function doAction(id){let a=acts.find(x=>x[0]===id);if(S.ap<a[2])return;S.ap-=a[2];let p=S.player,msg='';if(id==='work'){p.performance++;p.org+=.3;msg='你完成日常工作，工作表现有所积累。'}if(id==='study'){p.ability++;msg='你学习政策与业务知识，业务能力有所提升。'}if(id==='colleague'){let n=S.people[1];n.like=Math.min(100,n.like+3);n.trust=Math.min(100,n.trust+2);msg='你与陈立新交流，彼此熟悉了一些。'}if(id==='leader'){let n=S.people[0];n.trust=Math.min(100,n.trust+3);n.respect=Math.min(100,n.respect+2);let boss=S.people.find(x=>x.type==='部门负责人');if(boss&&Math.random()<.35)boss.trust=Math.min(100,boss.trust+1);msg='你向办公室副主任汇报工作。汇报质量会逐步影响领导对你的信任与评价。'}if(id==='research'){p.performance+=2;p.org+=.5;msg='你下基层了解情况，积累了工作经验。'}if(id==='family'){p.familyStability=Math.min(100,p.familyStability+4);msg='你陪伴家人，家庭稳定度有所提升。'}if(id==='rest')msg='你安排时间休息调整。';S.log.push(msg);saveGame();render()}
 function resolve(id,i){let e=S.events.find(x=>x.id===id);if(!e||e.done)return;let c=e.choices[i],p=S.player;e.done=true;if(c[1]>0){p.performance+=c[1];p.org+=.2}if(e.title==='同事交流'&&i===0){let n=S.people[1];n.like=Math.min(100,n.like+4);n.trust=Math.min(100,n.trust+3)}if(e.title==='家庭来电'&&i===0)p.familyStability=Math.min(100,p.familyStability+3);S.log.push(c[2]);saveGame();render()}
-function advance(){if(S.events.some(e=>!e.done)&&!confirm('还有未处理事件，确定结束本月吗？'))return;S.people.forEach(n=>{if(Math.random()<.25)n.trust=Math.max(0,Math.min(100,n.trust+(Math.random()<.5?-1:1)));if(Math.random()<.15)n.like=Math.max(0,Math.min(100,n.like+(Math.random()<.5?-1:1)))});S.month++;if(S.month>12){S.month=1;S.year++;S.player.age++}annualCareerUpdate();S.ap=S.maxAp;S.events=[];S.log.push('本月结束。其他人物也在继续工作和生活，世界进入新的月份。');makeEvents();saveGame();render()}
+function advance(){if(S.events.some(e=>!e.done)&&!confirm('还有未处理事件，确定结束本月吗？'))return;S.people.forEach(n=>{if(Math.random()<.25)n.trust=Math.max(0,Math.min(100,n.trust+(Math.random()<.5?-1:1)));if(Math.random()<.15)n.like=Math.max(0,Math.min(100,n.like+(Math.random()<.5?-1:1)))});S.month++;if(S.month>12){S.month=1;S.year++;S.player.age++}annualCareerUpdate();progressVacancies();S.ap=S.maxAp;S.events=[];S.log.push('本月结束。其他人物也在继续工作和生活，世界进入新的月份。');makeEvents();saveGame();render()}
 function saveGame(){if(S)localStorage.setItem('guantu_slot_'+slot,JSON.stringify(S))}
 function exportSave(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='官途_存档'+slot+'.json';a.click();URL.revokeObjectURL(u)}
 function switchSlot(){let n=+$('slot').value,s=localStorage.getItem('guantu_slot_'+n);if(!s){alert('该存档槽为空');$('slot').value=slot;return}slot=n;S=JSON.parse(s);render()}
